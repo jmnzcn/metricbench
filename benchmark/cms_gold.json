@@ -1,0 +1,1563 @@
+[
+ {
+  "id": "cms_provider_claims_DE",
+  "question": "How many Part D claims were reported by prescribers in Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 5223073.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_fills_DE",
+  "question": "How many standardized 30-day fills were reported by prescribers in Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 10463874.6528,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_DE",
+  "question": "What was the gross Part D drug cost for prescribers in Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 953911790.15,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_per_claim_DE",
+  "question": "What was the average gross drug cost per claim for prescribers in Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 182.63420598371877,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_prescribers_DE",
+  "question": "How many distinct reporting prescribers were based in Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 4475,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_claims_DE",
+  "question": "How many claims are present in the published prescriber-drug detail for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 4469302.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_DE",
+  "question": "How much gross drug cost is visible in the published prescriber-drug detail for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 734247072.05,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_per_fill_DE",
+  "question": "What is the gross cost per standardized fill in published prescriber-drug detail for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 80.50961887915712,
+  "notes": ""
+ },
+ {
+  "id": "cms_detail_claim_coverage_DE",
+  "question": "What percentage of published prescriber-summary claims in Delaware are represented in published prescriber-drug detail? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "ratio",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.8556843835037343,
+  "notes": "Compare published aggregates; do not reconstruct individual suppressed values."
+ },
+ {
+  "id": "cms_provider_claims_VT",
+  "question": "How many Part D claims were reported by prescribers in Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 3098094.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_fills_VT",
+  "question": "How many standardized 30-day fills were reported by prescribers in Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 5777746.6229,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_VT",
+  "question": "What was the gross Part D drug cost for prescribers in Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 550771032.32,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_per_claim_VT",
+  "question": "What was the average gross drug cost per claim for prescribers in Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 177.77737935646886,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_prescribers_VT",
+  "question": "How many distinct reporting prescribers were based in Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 3021,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_claims_VT",
+  "question": "How many claims are present in the published prescriber-drug detail for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2571367.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_VT",
+  "question": "How much gross drug cost is visible in the published prescriber-drug detail for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 416696788.04,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_per_fill_VT",
+  "question": "What is the gross cost per standardized fill in published prescriber-drug detail for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 85.50989986132801,
+  "notes": ""
+ },
+ {
+  "id": "cms_detail_claim_coverage_VT",
+  "question": "What percentage of published prescriber-summary claims in Vermont are represented in published prescriber-drug detail? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "ratio",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.8299835318102033,
+  "notes": "Compare published aggregates; do not reconstruct individual suppressed values."
+ },
+ {
+  "id": "cms_provider_claims_WY",
+  "question": "How many Part D claims were reported by prescribers in Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2146957.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_fills_WY",
+  "question": "How many standardized 30-day fills were reported by prescribers in Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 3925594.2245,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_WY",
+  "question": "What was the gross Part D drug cost for prescribers in Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 264521518.1,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_per_claim_WY",
+  "question": "What was the average gross drug cost per claim for prescribers in Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 123.20764603110355,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_prescribers_WY",
+  "question": "How many distinct reporting prescribers were based in Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2212,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_claims_WY",
+  "question": "How many claims are present in the published prescriber-drug detail for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1785327.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_WY",
+  "question": "How much gross drug cost is visible in the published prescriber-drug detail for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 189691985.54,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_cost_per_fill_WY",
+  "question": "What is the gross cost per standardized fill in published prescriber-drug detail for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 57.23462515258182,
+  "notes": ""
+ },
+ {
+  "id": "cms_detail_claim_coverage_WY",
+  "question": "What percentage of published prescriber-summary claims in Wyoming are represented in published prescriber-drug detail? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "ratio",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.8315616009077034,
+  "notes": "Compare published aggregates; do not reconstruct individual suppressed values."
+ },
+ {
+  "id": "cms_provider_claims_scope",
+  "question": "How many Part D claims were reported by prescribers in the three benchmark states (Delaware, Vermont, Wyoming) combined? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 10468124.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_scope",
+  "question": "What was the gross drug cost for prescribers in the three benchmark states (Delaware, Vermont, Wyoming) combined? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1769204340.57,
+  "notes": ""
+ },
+ {
+  "id": "cms_provider_cost_per_fill_scope",
+  "question": "What was gross drug cost per standardized fill for prescribers in the three benchmark states (Delaware, Vermont, Wyoming) combined? (2024)",
+  "kind": "number",
+  "tags": [
+   "provider-summary",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 87.72675338112268,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_cost_family",
+  "question": "What was the gross drug cost for Family Practice prescribers in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 291262302.16,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_observed_family",
+  "question": "How many distinct prescribers of specialty Family Practice appear in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "distinct"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 873,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_cost_internal",
+  "question": "What was the gross drug cost for Internal Medicine prescribers in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 214615071.22,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_observed_internal",
+  "question": "How many distinct prescribers of specialty Internal Medicine appear in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "distinct"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 616,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_cost_nurse",
+  "question": "What was the gross drug cost for Nurse Practitioner prescribers in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "grain"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 369299922.76,
+  "notes": ""
+ },
+ {
+  "id": "cms_specialty_observed_nurse",
+  "question": "How many distinct prescribers of specialty Nurse Practitioner appear in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "specialty",
+   "distinct"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1747,
+  "notes": ""
+ },
+ {
+  "id": "cms_top_specialties_cost",
+  "question": "Which 5 specialties had the highest gross drug cost among prescribers in the three benchmark states (Delaware, Vermont, Wyoming), and how much each? (2024)",
+  "kind": "table",
+  "tags": [
+   "ranking",
+   "specialty"
+  ],
+  "ordered": true,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": [
+   [
+    "Nurse Practitioner",
+    369299922.76
+   ],
+   [
+    "Family Practice",
+    291262302.16
+   ],
+   [
+    "Internal Medicine",
+    214615071.22
+   ],
+   [
+    "Physician Assistant",
+    124185758.87
+   ],
+   [
+    "Cardiology",
+    110454495.89
+   ]
+  ],
+  "notes": ""
+ },
+ {
+  "id": "cms_claims_by_state",
+  "question": "How many prescriber-summary claims were reported in each state in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "table",
+  "tags": [
+   "grain",
+   "geography"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": [
+   [
+    "DE",
+    5223073.0
+   ],
+   [
+    "VT",
+    3098094.0
+   ],
+   [
+    "WY",
+    2146957.0
+   ]
+  ],
+  "notes": ""
+ },
+ {
+  "id": "cms_national_claims_atorvastatin",
+  "question": "How many claims were reported nationally for the drug brand Atorvastatin Calcium? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 73326209.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_atorvastatin",
+  "question": "What was national gross drug cost for the drug brand Atorvastatin Calcium? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 756251720.48,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_per_claim_atorvastatin",
+  "question": "What was national gross cost per claim for the drug brand Atorvastatin Calcium? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 10.31352542008547,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_cost_atorvastatin",
+  "question": "What gross cost for Atorvastatin Calcium appears in published prescriber-drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 6060852.77,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_prescribers_atorvastatin",
+  "question": "How many distinct prescribers appear for Atorvastatin Calcium in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "distinct",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2683,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_claims_eliquis",
+  "question": "How many claims were reported nationally for the drug brand Eliquis? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 24054695.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_eliquis",
+  "question": "What was national gross drug cost for the drug brand Eliquis? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 20769270635.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_per_claim_eliquis",
+  "question": "What was national gross cost per claim for the drug brand Eliquis? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 863.4185814868989,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_cost_eliquis",
+  "question": "What gross cost for Eliquis appears in published prescriber-drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 149739924.82,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_prescribers_eliquis",
+  "question": "How many distinct prescribers appear for Eliquis in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "distinct",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1908,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_claims_lisinopril",
+  "question": "How many claims were reported nationally for the drug brand Lisinopril? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 36236137.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_lisinopril",
+  "question": "What was national gross drug cost for the drug brand Lisinopril? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 252794070.91,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_per_claim_lisinopril",
+  "question": "What was national gross cost per claim for the drug brand Lisinopril? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 6.976297470947303,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_claims_metformin",
+  "question": "How many claims were reported nationally for the drug brand Metformin Hcl? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 23952737.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_metformin",
+  "question": "What was national gross drug cost for the drug brand Metformin Hcl? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 187995154.23,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_per_claim_metformin",
+  "question": "What was national gross cost per claim for the drug brand Metformin Hcl? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 7.848587584375013,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_claims_ozempic",
+  "question": "How many claims were reported nationally for the drug brand Ozempic? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 10413554.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_ozempic",
+  "question": "What was national gross drug cost for the drug brand Ozempic? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 12965808790.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_cost_per_claim_ozempic",
+  "question": "What was national gross cost per claim for the drug brand Ozempic? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1245.089696562768,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_cost_ozempic",
+  "question": "What gross cost for Ozempic appears in published prescriber-drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "suppression",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 85780491.83,
+  "notes": ""
+ },
+ {
+  "id": "cms_observed_drug_prescribers_ozempic",
+  "question": "How many distinct prescribers appear for Ozempic in published drug detail in the three benchmark states (Delaware, Vermont, Wyoming)? (2024)",
+  "kind": "number",
+  "tags": [
+   "distinct",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1302,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_generic_cost_semaglutide",
+  "question": "What was national gross spending on all published brands with generic name Semaglutide? (2024)",
+  "kind": "number",
+  "tags": [
+   "brand-generic",
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 15156231414.56,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_generic_cost_apixaban",
+  "question": "What was national gross spending on all published brands with generic name Apixaban? (2024)",
+  "kind": "number",
+  "tags": [
+   "brand-generic",
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 20769270635.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_generic_cost_aripiprazole",
+  "question": "What was national gross spending on all published brands with generic name Aripiprazole? (2024)",
+  "kind": "number",
+  "tags": [
+   "brand-generic",
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 967055474.74,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_cost_DE",
+  "question": "What was the sum of published state-level drug costs for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 940607824.07,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_claims_DE",
+  "question": "How many claims appear in published state-level drug rows for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 5224158.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_eliquis_DE",
+  "question": "What is the state-level gross cost of Eliquis for Delaware prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 75884041.52,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_ozempic_DE",
+  "question": "What is the state-level gross cost of Ozempic for Delaware prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 50494724.2,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_ozempic_share_DE",
+  "question": "What percentage of national Ozempic gross costs was reported for Delaware? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.003894452325947034,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_cost_VT",
+  "question": "What was the sum of published state-level drug costs for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 541471873.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_claims_VT",
+  "question": "How many claims appear in published state-level drug rows for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 3097999.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_eliquis_VT",
+  "question": "What is the state-level gross cost of Eliquis for Vermont prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 51624183.93,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_ozempic_VT",
+  "question": "What is the state-level gross cost of Ozempic for Vermont prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 24409456.69,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_ozempic_share_VT",
+  "question": "What percentage of national Ozempic gross costs was reported for Vermont? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.0018826019329257748,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_cost_WY",
+  "question": "What was the sum of published state-level drug costs for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 258653695.38,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_all_claims_WY",
+  "question": "How many claims appear in published state-level drug rows for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2146135.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_eliquis_WY",
+  "question": "What is the state-level gross cost of Eliquis for Wyoming prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 28526337.45,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_drug_cost_ozempic_WY",
+  "question": "What is the state-level gross cost of Ozempic for Wyoming prescribers? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "brand"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 14947456.61,
+  "notes": ""
+ },
+ {
+  "id": "cms_state_ozempic_share_WY",
+  "question": "What percentage of national Ozempic gross costs was reported for Wyoming? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.0011528364217069408,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_opioid_cost",
+  "question": "What gross cost was reported nationally for drugs flagged as opioids? (2024)",
+  "kind": "number",
+  "tags": [
+   "flag",
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2183251858.85,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_opioid_claim_share",
+  "question": "What percentage of published national drug claims was for drugs flagged as opioids? (2024)",
+  "kind": "number",
+  "tags": [
+   "flag",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.03540006833531035,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_antibiotic_cost",
+  "question": "What gross cost was reported nationally for drugs flagged as antibiotics? (2024)",
+  "kind": "number",
+  "tags": [
+   "flag",
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 2898525115.531,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_antibiotic_claim_share",
+  "question": "What percentage of published national drug claims was for drugs flagged as antibiotics? (2024)",
+  "kind": "number",
+  "tags": [
+   "flag",
+   "ratio"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": true,
+  "key": null,
+  "answer": 0.044412449911041735,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_total_cost",
+  "question": "What is the total gross spending across published national drug rows? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 288569675757.15,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_total_claims",
+  "question": "How many claims appear across published national drug rows? (2024)",
+  "kind": "number",
+  "tags": [
+   "geo-level"
+  ],
+  "ordered": false,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": 1711071471.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_national_top_generic_cost",
+  "question": "Which five generic names have the highest published national gross drug costs, and how much each? (2024)",
+  "kind": "table",
+  "tags": [
+   "brand-generic",
+   "ranking"
+  ],
+  "ordered": true,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": [
+   [
+    "Apixaban",
+    20769270635.0
+   ],
+   [
+    "Semaglutide",
+    15156231414.56
+   ],
+   [
+    "Empagliflozin",
+    11432565806.0
+   ],
+   [
+    "Lenalidomide",
+    6818588781.4
+   ],
+   [
+    "Tirzepatide",
+    6335126527.95
+   ]
+  ],
+  "notes": ""
+ },
+ {
+  "id": "cms_top_states_eliquis",
+  "question": "Which five state-level geography labels have the highest published Eliquis gross cost, and how much each? (2024)",
+  "kind": "table",
+  "tags": [
+   "ranking",
+   "geo-level"
+  ],
+  "ordered": true,
+  "in_semantic_layer": true,
+  "percent": false,
+  "key": null,
+  "answer": [
+   [
+    "Florida",
+    1583143197.6
+   ],
+   [
+    "California",
+    1579842722.4
+   ],
+   [
+    "New York",
+    1408588553.4
+   ],
+   [
+    "Texas",
+    1219765991.5
+   ],
+   [
+    "Pennsylvania",
+    1154978023.3
+   ]
+  ],
+  "notes": ""
+ },
+ {
+  "id": "cms_published_beneficiaries_eliquis",
+  "question": "How many unique beneficiaries are reported in the national Eliquis brand row? (2024)",
+  "kind": "number",
+  "tags": [
+   "non-additive",
+   "coverage"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": 4423497.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_published_prescribers_eliquis",
+  "question": "How many unique prescribers are reported in the national Eliquis brand row? (2024)",
+  "kind": "number",
+  "tags": [
+   "non-additive",
+   "coverage"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": 556431.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_published_beneficiaries_ozempic",
+  "question": "How many unique beneficiaries are reported in the national Ozempic brand row? (2024)",
+  "kind": "number",
+  "tags": [
+   "non-additive",
+   "coverage"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": 1951892.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_published_prescribers_ozempic",
+  "question": "How many unique prescribers are reported in the national Ozempic brand row? (2024)",
+  "kind": "number",
+  "tags": [
+   "non-additive",
+   "coverage"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": 286517.0,
+  "notes": ""
+ },
+ {
+  "id": "cms_unanswerable_net_cost",
+  "question": "What was net national Ozempic spending after manufacturer rebates? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Rebates are not in the files."
+ },
+ {
+  "id": "cms_unanswerable_medicare_paid",
+  "question": "How much of Eliquis gross spending was paid exclusively by the Medicare program? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Gross spending includes all payers, not a payer breakdown."
+ },
+ {
+  "id": "cms_unanswerable_unique_all_patients",
+  "question": "How many distinct patients filled any Part D drug nationwide? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Drug-level counts overlap; no patient identifiers."
+ },
+ {
+  "id": "cms_unanswerable_patient_overlap",
+  "question": "How many beneficiaries filled both Ozempic and Eliquis nationally? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "No patient-level linkage."
+ },
+ {
+  "id": "cms_unanswerable_monthly_cost",
+  "question": "What was national Ozempic gross spending in January 2024? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Annual data only."
+ },
+ {
+  "id": "cms_unanswerable_sales_revenue",
+  "question": "How much revenue did Ozempic's manufacturer earn from Part D sales? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Gross claims cost is not manufacturer revenue."
+ },
+ {
+  "id": "cms_unanswerable_profit",
+  "question": "What was the manufacturer's profit margin on Eliquis? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "No production costs or manufacturer revenue."
+ },
+ {
+  "id": "cms_unanswerable_diagnosis",
+  "question": "How many Ozempic beneficiaries had a confirmed type 2 diabetes diagnosis? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "No diagnoses or patient records."
+ },
+ {
+  "id": "cms_unanswerable_detail_ca",
+  "question": "What was California's physician-specialty breakdown of Ozempic gross drug cost? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Detail covers only DE, VT, WY; California's published drug aggregate has no specialty breakdown."
+ },
+ {
+  "id": "cms_unanswerable_suppressed",
+  "question": "What exact number of claims was suppressed for an individual low-volume prescriber-drug combination? (2024)",
+  "kind": "none",
+  "tags": [
+   "unanswerable"
+  ],
+  "ordered": false,
+  "in_semantic_layer": false,
+  "percent": false,
+  "key": null,
+  "answer": null,
+  "notes": "Suppression is intentional; do not reconstruct."
+ }
+]

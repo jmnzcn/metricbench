@@ -9,3 +9,6 @@ olist_dbt/dbt_packages/
 logs/
 .pytest_cache/
 olist_dbt/.user.yml
+cms_dbt/target/
+cms_dbt/logs/
+cms_dbt/.user.yml

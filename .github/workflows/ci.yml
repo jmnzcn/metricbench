@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
   pull_request:
 
 jobs:
@@ -23,3 +23,26 @@ jobs:
         with:
           name: causes
           path: benchmark/causes.json
+
+
+  cms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: metricbench build --dataset cms
+      - run: git diff --exit-code benchmark/cms_gold.json benchmark/cms_snapshot.json
+      - run: pytest -q tests/test_cms.py
+      - run: metricbench cms-validate --json benchmark/cms_validation.json
+      - run: metricbench report --dataset cms --json benchmark/cms_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-validation
+          path: |
+            benchmark/cms_report.json
+            benchmark/cms_validation.json
+            benchmark/cms_gold.json
+            benchmark/cms_snapshot.json

@@ -1,0 +1,297 @@
+semantic_models:
+- name: provider_totals
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+  model: ref('provider_totals')
+  defaults:
+    agg_time_dimension: data_year
+  entities:
+  - name: provider_total
+    type: primary
+    expr: provider_id
+  dimensions:
+  - name: data_year
+    type: time
+    type_params:
+      time_granularity: day
+  - name: state
+    type: categorical
+  - name: specialty
+    type: categorical
+  measures:
+  - name: provider_claims_sum
+    expr: claims
+    agg: sum
+  - name: provider_fills_sum
+    expr: fills
+    agg: sum
+  - name: provider_cost_sum
+    expr: cost
+    agg: sum
+  - name: provider_count
+    expr: provider_id
+    agg: count_distinct
+- name: observed_drugs
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations.
+  model: ref('observed_drugs')
+  defaults:
+    agg_time_dimension: data_year
+  entities:
+  - name: observed_drug
+    type: primary
+    expr: detail_id
+  dimensions:
+  - name: data_year
+    type: time
+    type_params:
+      time_granularity: day
+  - name: state
+    type: categorical
+  - name: specialty
+    type: categorical
+  - name: brand
+    type: categorical
+  - name: generic
+    type: categorical
+  measures:
+  - name: observed_claims_sum
+    expr: claims
+    agg: sum
+  - name: observed_fills_sum
+    expr: fills
+    agg: sum
+  - name: observed_cost_sum
+    expr: cost
+    agg: sum
+  - name: observed_count
+    expr: provider_id
+    agg: count_distinct
+- name: national_drugs
+  description: Published national drug aggregates; not sum of state rows.
+  model: ref('national_drugs')
+  defaults:
+    agg_time_dimension: data_year
+  entities:
+  - name: national_drug
+    type: primary
+    expr: drug_id
+  dimensions:
+  - name: data_year
+    type: time
+    type_params:
+      time_granularity: day
+  - name: brand
+    type: categorical
+  - name: generic
+    type: categorical
+  - name: opioid
+    type: categorical
+  - name: antibiotic
+    type: categorical
+  measures:
+  - name: national_claims_sum
+    expr: claims
+    agg: sum
+  - name: national_fills_sum
+    expr: fills
+    agg: sum
+  - name: national_cost_sum
+    expr: cost
+    agg: sum
+- name: state_drugs
+  description: Published state drug aggregates; geography is prescriber location.
+  model: ref('state_drugs')
+  defaults:
+    agg_time_dimension: data_year
+  entities:
+  - name: state_drug
+    type: primary
+    expr: state_drug_id
+  dimensions:
+  - name: data_year
+    type: time
+    type_params:
+      time_granularity: day
+  - name: state_name
+    type: categorical
+  - name: brand
+    type: categorical
+  - name: generic
+    type: categorical
+  - name: opioid
+    type: categorical
+  - name: antibiotic
+    type: categorical
+  measures:
+  - name: state_claims_sum
+    expr: claims
+    agg: sum
+  - name: state_fills_sum
+    expr: fills
+    agg: sum
+  - name: state_cost_sum
+    expr: cost
+    agg: sum
+metrics:
+- name: provider_claims
+  label: Provider Claims
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Sum of dispensed prescriptions including refills.
+  type: simple
+  type_params:
+    measure: provider_claims_sum
+- name: provider_fills
+  label: Provider Fills
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Sum of standardized 30-day fills.
+  type: simple
+  type_params:
+    measure: provider_fills_sum
+- name: provider_cost
+  label: Provider Cost
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Sum of gross drug costs in USD paid by all payers.
+  type: simple
+  type_params:
+    measure: provider_cost_sum
+- name: provider_prescribers
+  label: Provider prescribers
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Distinct prescriber IDs, not patients.
+  type: simple
+  type_params:
+    measure: provider_count
+- name: provider_cost_per_claim
+  label: Provider cost per claim
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Gross drug cost divided by number of claims (weighted).
+  type: ratio
+  type_params:
+    numerator: provider_cost
+    denominator: provider_claims
+- name: provider_cost_per_fill
+  label: Provider cost per fill
+  description: Prescriber summaries, DE/VT/WY only; includes drugs omitted from detail.
+    Gross cost divided by standardized 30-day fills.
+  type: ratio
+  type_params:
+    numerator: provider_cost
+    denominator: provider_fills
+- name: observed_claims
+  label: Observed Claims
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Sum of dispensed prescriptions including refills.
+  type: simple
+  type_params:
+    measure: observed_claims_sum
+- name: observed_fills
+  label: Observed Fills
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Sum of standardized 30-day fills.
+  type: simple
+  type_params:
+    measure: observed_fills_sum
+- name: observed_cost
+  label: Observed Cost
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Sum of gross drug costs in USD paid by all payers.
+  type: simple
+  type_params:
+    measure: observed_cost_sum
+- name: observed_prescribers
+  label: Observed prescribers
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Distinct prescriber IDs, not patients.
+  type: simple
+  type_params:
+    measure: observed_count
+- name: observed_cost_per_claim
+  label: Observed cost per claim
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Gross drug cost divided by number of claims (weighted).
+  type: ratio
+  type_params:
+    numerator: observed_cost
+    denominator: observed_claims
+- name: observed_cost_per_fill
+  label: Observed cost per fill
+  description: Published prescriber-drug detail, DE/VT/WY only; excludes suppressed
+    low-volume combinations. Gross cost divided by standardized 30-day fills.
+  type: ratio
+  type_params:
+    numerator: observed_cost
+    denominator: observed_fills
+- name: national_claims
+  label: National Claims
+  description: Published national drug aggregates; not sum of state rows. Sum of dispensed
+    prescriptions including refills.
+  type: simple
+  type_params:
+    measure: national_claims_sum
+- name: national_fills
+  label: National Fills
+  description: Published national drug aggregates; not sum of state rows. Sum of standardized
+    30-day fills.
+  type: simple
+  type_params:
+    measure: national_fills_sum
+- name: national_cost
+  label: National Cost
+  description: Published national drug aggregates; not sum of state rows. Sum of gross
+    drug costs in USD paid by all payers.
+  type: simple
+  type_params:
+    measure: national_cost_sum
+- name: national_cost_per_claim
+  label: National cost per claim
+  description: Published national drug aggregates; not sum of state rows. Gross drug
+    cost divided by number of claims (weighted).
+  type: ratio
+  type_params:
+    numerator: national_cost
+    denominator: national_claims
+- name: national_cost_per_fill
+  label: National cost per fill
+  description: Published national drug aggregates; not sum of state rows. Gross cost
+    divided by standardized 30-day fills.
+  type: ratio
+  type_params:
+    numerator: national_cost
+    denominator: national_fills
+- name: state_claims
+  label: State Claims
+  description: Published state drug aggregates; geography is prescriber location.
+    Sum of dispensed prescriptions including refills.
+  type: simple
+  type_params:
+    measure: state_claims_sum
+- name: state_fills
+  label: State Fills
+  description: Published state drug aggregates; geography is prescriber location.
+    Sum of standardized 30-day fills.
+  type: simple
+  type_params:
+    measure: state_fills_sum
+- name: state_cost
+  label: State Cost
+  description: Published state drug aggregates; geography is prescriber location.
+    Sum of gross drug costs in USD paid by all payers.
+  type: simple
+  type_params:
+    measure: state_cost_sum
+- name: state_cost_per_claim
+  label: State cost per claim
+  description: Published state drug aggregates; geography is prescriber location.
+    Gross drug cost divided by number of claims (weighted).
+  type: ratio
+  type_params:
+    numerator: state_cost
+    denominator: state_claims
+- name: state_cost_per_fill
+  label: State cost per fill
+  description: Published state drug aggregates; geography is prescriber location.
+    Gross cost divided by standardized 30-day fills.
+  type: ratio
+  type_params:
+    numerator: state_cost
+    denominator: state_fills

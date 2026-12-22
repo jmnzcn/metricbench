@@ -1,0 +1,11 @@
+cms:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('METRICBENCH_DB', '../data/cms.duckdb') }}"
+      threads: 4
+      attach:
+        - path: "{{ env_var('METRICBENCH_CMS_RAW_DB', '../data/cms_raw.duckdb') }}"
+          alias: cms_raw
+          read_only: true

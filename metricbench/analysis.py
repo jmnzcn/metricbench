@@ -43,6 +43,9 @@ def family(question_id: str) -> str:
 
     They are not independent (a model that gets the definition wrong misses all of them), so the interval
     resamples families, not questions."""
+    if question_id.startswith("cms_"):
+        # Related state/drug variants resample together, not as independent evidence.
+        return re.sub(r"_(DE|VT|WY|atorvastatin|eliquis|lisinopril|metformin|ozempic|semaglutide|apixaban|aripiprazole|family|internal|nurse)(?=_|$)", "", question_id)
     return _STATE.sub("", _PERIOD.sub("", question_id))
 
 

@@ -24,10 +24,13 @@ from .analysis import DEFAULT_TURNS, arm_label
 from .data import ROOT
 
 RUNS = ROOT / "runs"
+DATASET = "olist"
 
 
 def load_gold() -> list[dict]:
     from .reference import GOLD
+    if DATASET == "cms":
+        from .cms_data import GOLD
     return json.loads(GOLD.read_text(encoding="utf-8"))
 
 
@@ -47,7 +50,7 @@ class LockedSemantic:
 
     def __init__(self):
         from .semantic import SemanticLayer
-        self.inner, self.lock = SemanticLayer(), threading.Lock()
+        self.inner, self.lock = SemanticLayer(DATASET), threading.Lock()
 
     def __getattr__(self, name):
         attr = getattr(self.inner, name)
@@ -74,7 +77,7 @@ def cmd_run(args) -> None:
         questions = questions[: args.limit]
     budget = Budget(max_turns=args.max_turns, max_tool_calls=args.max_tool_calls)
     out = run_file(backend.model, args.arm, args.run, args.max_turns)
-    out.parent.mkdir(exist_ok=True)
+    out.parent.mkdir(exist_ok=True, parents=True)
     done = set()
     if out.exists():
         done = {json.loads(line)["question_id"] for line in out.read_text(encoding="utf-8").splitlines() if line}
@@ -92,8 +95,9 @@ def cmd_run(args) -> None:
             if args.max_cost is not None and spent[0] >= args.max_cost:
                 skipped[0] += 1
                 return
-        ep = ask(q, args.arm, backend, budget, semantic=semantic).to_dict()
+        ep = ask(q, args.arm, backend, budget, semantic=semantic, dataset=DATASET).to_dict()
         ep["run"], ep["max_turns"], ep["max_tool_calls"] = args.run, budget.max_turns, budget.max_tool_calls
+        ep["dataset"] = DATASET
         ep["question"] = q["question"]  # the exact wording asked, so a later rewording can be detected
         ep["grade"] = grade(q, ep["answer"])
         with lock:
@@ -281,7 +285,7 @@ def main() -> None:
     p = argparse.ArgumentParser(prog="metricbench", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("build", help="download Olist, build the databases and the expected answers")
+    build_parser = sub.add_parser("build", help="download data, build the databases and the expected answers")
     r = sub.add_parser("run", help="ask an agent every question")
     r.add_argument("--arm", choices=["sql", "sql+rule", "sql+glossary", "semantic"], required=True)
     r.add_argument("--backend", default="claude")
@@ -302,6 +306,8 @@ def main() -> None:
     rep.add_argument("--site", help="write the results page data (every answer) to this file")
     an = sub.add_parser("analyze", help="a second look at the saved runs; calls no model")
     an.add_argument("--json", help="also write the analysis to this file")
+    cv = sub.add_parser("cms-validate", help="verify CMS gold/MetricFlow parity and quantify semantic traps without an LLM")
+    cv.add_argument("--json", help="write validation data to JSON")
     ca = sub.add_parser("causes", help="which reading of the question explains each wrong answer; calls no model")
     ca.add_argument("--json", help="also write every wrong answer's cause to this file")
     ca.add_argument("--list", action="store_true", help="also print every wrong answer with its cause")
@@ -310,12 +316,23 @@ def main() -> None:
     est.add_argument("--arm", choices=["sql", "sql+rule", "sql+glossary", "semantic"], required=True)
     est.add_argument("--models", help="comma-separated; default: every model with a saved run")
     est.add_argument("--runs", type=int, default=1)
+    for parser in (build_parser, r, rep, an, est):
+        parser.add_argument("--dataset", choices=["olist", "cms"], default="olist")
     args = p.parse_args()
+    global DATASET, RUNS
+    DATASET = getattr(args, "dataset", "olist")
+    RUNS = ROOT / "runs" if DATASET == "olist" else ROOT / "runs" / "cms"
     if args.cmd == "build":
-        from .data import main as build
+        if DATASET == "cms":
+            from .cms_data import main as build
+        else:
+            from .data import main as build
         from .reference import write
         build()
-        write()
+        write(dataset=DATASET)
+    elif args.cmd == "cms-validate":
+        from .cms_validate import main as validate
+        validate(args.json)
     elif args.cmd == "run":
         cmd_run(args)
     elif args.cmd == "analyze":

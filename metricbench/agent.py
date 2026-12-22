@@ -155,27 +155,50 @@ def _json(value: Any) -> str:
 class Tools:
     """The tools of one arm, plus the submitted answer."""
 
-    def __init__(self, arm: str, semantic: SemanticLayer | None = None):
+    def __init__(self, arm: str, semantic: SemanticLayer | None = None, dataset: str = "olist"):
         if arm not in ARMS:
             raise ValueError(f"unknown arm {arm} ({', '.join(ARMS)})")
         self.arm = arm
+        self.dataset = dataset
+        self.glossary, self.answering, self.help, self.rule = GLOSSARY, ANSWERING, SEMANTIC_HELP, VALID_ORDER_RULE
+        raw_db = RAW_DB
+        if dataset == "cms":
+            from .cms_data import RAW_DB as raw_db
+            self.glossary = Path(__file__).with_name("cms_glossary.md").read_text(encoding="utf-8")
+            self.answering = ANSWERING.replace("Olist, a Brazilian e-commerce marketplace",
+                "a healthcare analytics team using the CMS Medicare Part D 2024 public-use dataset")
+            self.answering += ("\nThe provider and provider-drug files contain Delaware, Vermont and Wyoming only. "
+                               "The geography-drug file contains all published geographies. "
+                               "Only annual 2024 data is loaded; do not infer suppressed cells.")
+            self.help = ("You reach the data through the semantic layer (MetricFlow); there is no SQL access.\n"
+                         "- list_metrics, then list_dimensions for the metrics you need, then query_metrics.\n"
+                         "- All metrics are annual 2024 values; do not group by month or day.\n"
+                         "- Filter with dimension names from list_dimensions, e.g. "
+                         "{{ Dimension('provider_total__state') }} = 'VT'.\n"
+                         "- Use calculate for arithmetic on the results.")
+            self.rule = ("For national drug metrics use only National rows, not the sum of National and State rows.")
+        elif dataset != "olist":
+            raise ValueError(f"Unknown dataset: {dataset}")
         self.answer: dict | None = None
         self.calls: list[dict] = []
         if arm == "semantic":
-            self.semantic = semantic or SemanticLayer()
+            self.semantic = semantic or SemanticLayer(dataset)
             self.specs = [LIST_METRICS, LIST_DIMENSIONS, QUERY_METRICS, CALCULATE, SUBMIT]
         else:
-            self.con = duckdb.connect(str(RAW_DB), read_only=True)
+            self.con = duckdb.connect(str(raw_db), read_only=True, config={"enable_external_access": "false"})
             self.specs = [RUN_SQL, SUBMIT]
 
     def system_prompt(self) -> str:
         if self.arm == "semantic":
-            return f"{ANSWERING}\n\n{SEMANTIC_HELP}\n\n{GLOSSARY}"
+            return f"{self.answering}\n\n{self.help}\n\n{self.glossary}"
         db = f"You can query the company database (DuckDB SQL) with run_sql. Tables:\n{schema_text(self.con)}"
-        extra = {"sql+glossary": GLOSSARY, "sql+rule": VALID_ORDER_RULE}.get(self.arm)
-        return f"{ANSWERING}\n\n{db}" + (f"\n\n{extra}" if extra else "")
+        extra = {"sql+glossary": self.glossary, "sql+rule": self.rule}.get(self.arm)
+        return f"{self.answering}\n\n{db}" + (f"\n\n{extra}" if extra else "")
 
     def _sql(self, query: str) -> str:
+        statements = self.con.extract_statements(query)
+        if len(statements) != 1 or statements[0].type != duckdb.StatementType.SELECT:
+            raise ValueError("Only one SELECT statement is permitted")
         timer = threading.Timer(60, self.con.interrupt)
         timer.start()
         try:
@@ -245,9 +268,9 @@ NUDGE = "You have not submitted an answer. Call submit_answer now with what you 
 
 
 def ask(question: dict, arm: str, backend: Backend, budget: Budget | None = None,
-        semantic: SemanticLayer | None = None) -> Episode:
+        semantic: SemanticLayer | None = None, dataset: str = "olist") -> Episode:
     budget = budget or Budget()
-    tools = Tools(arm, semantic)
+    tools = Tools(arm, semantic, dataset)
     conv = backend.conversation(tools.system_prompt(), tools.specs)
     t0 = time.perf_counter()
     stopped, nudged = "answer", False

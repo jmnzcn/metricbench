@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime
 import logging
 import os
+import re
 import shutil
 import tempfile
 from decimal import Decimal
@@ -33,15 +34,25 @@ def _plain(value: Any) -> Any:
 
 
 class SemanticLayer:
+    def __init__(self, dataset: str = "olist"):
+        self.dataset = dataset
+        if dataset not in ("olist", "cms"):
+            raise ValueError(f"Unknown dataset: {dataset}")
+
     @cached_property
     def engine(self) -> MetricFlowEngine:
         # dbt opens DuckDB for writing, which locks the file; each process queries its own copy, so several
         # benchmark runs can share the machine.
-        copy = Path(tempfile.mkdtemp(prefix="metricbench-")) / SEMANTIC_DB.name
-        shutil.copyfile(SEMANTIC_DB, copy)
+        db, project = SEMANTIC_DB, DBT_DIR
+        if self.dataset == "cms":
+            from . import cms_data
+            db, project = cms_data.SEMANTIC_DB, cms_data.DBT_DIR
+            os.environ["METRICBENCH_CMS_RAW_DB"] = str(cms_data.RAW_DB)
+        copy = Path(tempfile.mkdtemp(prefix="metricbench-")) / db.name
+        shutil.copyfile(db, copy)
         os.environ.setdefault("METRICBENCH_RAW_DIR", str(RAW_DIR))
         os.environ["METRICBENCH_DB"] = str(copy)
-        metadata = dbtProjectMetadata.load_from_paths(profiles_path=DBT_DIR, project_path=DBT_DIR)
+        metadata = dbtProjectMetadata.load_from_paths(profiles_path=project, project_path=project)
         artifacts = dbtArtifacts.load_from_project_metadata(metadata)
         logging.getLogger("metricflow").setLevel(logging.WARNING)
         return MetricFlowEngine(
@@ -61,8 +72,12 @@ class SemanticLayer:
         return [
             {"name": d.dunder_name, "description": d.description or "", "type": d.type.value}
             for d in sorted(dims, key=lambda d: d.dunder_name)
-            if d.name not in HIDDEN
+            if d.name not in HIDDEN and (self.dataset != "cms" or not self._subannual(d.dunder_name))
         ]
+
+    @staticmethod
+    def _subannual(value: str) -> bool:
+        return bool(re.search(r"(?:__|['\"])(?:day|week|month|quarter|hour|minute|second)(?:$|['\"])", value))
 
     def query(
         self,
@@ -72,6 +87,8 @@ class SemanticLayer:
         order_by: Sequence[str] = (),
         limit: int | None = None,
     ) -> dict[str, Any]:
+        if self.dataset == "cms" and any(self._subannual(v) for v in (*group_by, *where, *order_by)):
+            raise ValueError("CMS data is annual; subannual time queries are unsupported")
         result = self.engine.query(
             MetricFlowQueryRequest.create(
                 metric_names=list(metrics),

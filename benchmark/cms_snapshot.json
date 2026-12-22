@@ -1,0 +1,27 @@
+{
+  "geography_url": "https://data.cms.gov/sites/default/files/2026-05/3e80b44e-5a87-4414-959a-b6a7c8c18720/MUP_DPR_RY26_P04_V10_DY24_Geo.csv",
+  "states": [
+    "DE",
+    "VT",
+    "WY"
+  ],
+  "tables": {
+    "geography_drug": {
+      "rows": 117661,
+      "sha256": "51d481d9db5e4ec6f514a717ba095b61604220b2d78f8bc4d279e0c915cbaca5"
+    },
+    "provider": {
+      "rows": 9708,
+      "sha256": "1aab27310ffe72edfdf845433ddff00c4db7e4cdcba68790565d5909ce8c28c7"
+    },
+    "provider_drug": {
+      "rows": 189234,
+      "sha256": "311f4993bb92fdc89110995c49f4b39b192aad77d55b3542cc4083c63b105c6a"
+    }
+  },
+  "versions": {
+    "provider": "2d38b6fd-f7a9-4edd-98f6-06ae3b4d1b8c",
+    "provider_drug": "d5aa71a8-dcc0-4570-8bcf-bd39deac69fe"
+  },
+  "year": 2024
+}

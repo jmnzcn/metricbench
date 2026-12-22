@@ -264,3 +264,74 @@ Sobre las 68 preguntas que los datos permiten responder:
   indican que no pueden responder y no inventan una cifra.
 
 Ney Fred Jiménez Campos · [LinkedIn](https://www.linkedin.com/in/neyfred/)
+
+## Second domain: Medicare Part D (CMS, 2024)
+
+The Olist results above are unchanged. The second benchmark asks whether the same
+three access methods work in healthcare and prescription-drug analytics, where the
+metric definitions and table grains are different. It uses the official [CMS
+Medicare Part D Prescribers public-use data](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers)
+for benefit year 2024 (not synthetic data). Read the [CMS methodology](https://data.cms.gov/sites/default/files/2026-05/MUP_DPR_RY26_20260421_Methodology_508.pdf)
+before interpreting costs or utilization.
+
+| Source | Grain and benchmark scope | Rows |
+|---|---|---:|
+| [By Provider](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider) | One summary per NPI; Delaware, Vermont, Wyoming | 9,708 |
+| [By Provider and Drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-provider-and-drug) | Published NPI / brand / generic detail; same three states | 189,234 |
+| [By Geography and Drug](https://data.cms.gov/provider-summary-by-type-of-service/medicare-part-d-prescribers/medicare-part-d-prescribers-by-geography-and-drug) | National and state-level drug aggregates; complete published geography file | 117,661 |
+
+Total: **316,603 rows**. The full national provider-drug file has over 28 million
+rows; we deliberately use a deterministic three-state slice to keep CI and local
+experiments practical. The two API version IDs (including the August 2026 revised
+provider release), geography CSV URL, row counts and SHA-256 of sorted projected
+files are pinned in [cms_snapshot.json](benchmark/cms_snapshot.json). Rebuilding
+fails on a data change rather than silently changing the expected answers.
+Provider names and addresses are not loaded; NPI is used only as the public
+prescriber identifier. No identifiable patient records are available.
+
+**99 questions:** 89 answerable (85 independently checked against 22 MetricFlow
+metrics; four deliberately outside the semantic layer), and ten unanswerable.
+The [question bank](metricbench/cms_questions.py), [expected answers](benchmark/cms_gold.json)
+and [glossary](metricbench/cms_glossary.md) are separate from Olist. The semantic
+models keep national and state aggregates separate, and distinguish provider totals
+from the published provider-drug subset.
+
+### Real traps, measured without calling a model
+
+| Mistake | Correct reference | Naive result |
+|---|---:|---:|
+| Use visible prescriber-drug detail as all prescriber claims (three states) | 10,468,124 claims in summary | 8,825,996 claims in detail |
+| Sum provider costs after joining the detail (fan-out) | $1.769 billion | $106.708 billion |
+| Add national and state drug rows together | $288.570 billion published national rows | $576.589 billion |
+| Unweighted average of each provider's cost per claim | $169.01 weighted | $173.95 unweighted |
+
+These are differences between calculations, not AI error rates. Published
+aggregates are not necessarily complete all-program totals. CMS suppresses
+low-volume detail and certain counts for privacy; blank values are not zero.
+Counts of people across drugs are not additive. Drug gross cost is not a
+manufacturer's sales, Medicare-only payments, or net revenue.
+
+### Run CMS
+
+```bash
+pip install -e ".[dev,claude]"
+metricbench build --dataset cms
+metricbench cms-validate --json benchmark/cms_validation.json
+pytest -q tests/test_cms.py
+metricbench run --dataset cms --arm sql --model claude-haiku-5-5
+metricbench run --dataset cms --arm sql+glossary --model claude-haiku-5-5
+metricbench run --dataset cms --arm semantic --model claude-haiku-5-5
+metricbench report --dataset cms
+metricbench analyze --dataset cms
+```
+
+A fourth `sql+rule` arm isolates the national-versus-state rule. The CMS run
+files live under `runs/cms/` and do not mix with the original benchmark or its
+published results page; `causes` remains Olist-specific. Repeat with `--run 2`,
+`--run 3` etc. to measure run-to-run variability.
+
+**No model experiment has been executed for CMS yet.** The validation checks
+reference answers, data integrity and semantic querying, not model performance.
+Use the same models, budgets, scoring and repeated runs when comparing domains.
+The CMS data are public aggregates, not private GSK data. Do not use the benchmark
+to reconstruct suppressed cells, identify patients or infer care quality.
